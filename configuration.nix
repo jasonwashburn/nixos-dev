@@ -1,4 +1,10 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, modulesPath, ... }: {
+
+  imports = [
+    "${modulesPath}/virtualisation/lxc-container.nix"
+    ./incus.nix
+    ./orbstack.nix
+  ];
 
   environment.systemPackages = with pkgs; [
     git
@@ -7,12 +13,39 @@
     wget
   ];
 
-  users.users.jason = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];  # wheel = sudo access
+  users.users.wburn = {
+    uid = 501;
+    isSystemUser = true;
+    group = "users";
+    createHome = true;
+    home = "/home/wburn";
+    homeMode = "700";
+    useDefaultShell = true;
+    extraGroups = [ "wheel" "orbstack" ];
   };
 
-  services.openssh.enable = true;
+  security.sudo.wheelNeedsPassword = false;
+  users.mutableUsers = false;
 
-  system.stateVersion = "24.11";
+  time.timeZone = "America/Chicago";
+
+  networking = {
+    dhcpcd.enable = false;
+    useDHCP = false;
+    useHostResolvConf = false;
+  };
+
+  systemd.network = {
+    enable = true;
+    networks."50-eth0" = {
+      matchConfig.Name = "eth0";
+      networkConfig = {
+        DHCP = "ipv4";
+        IPv6AcceptRA = true;
+      };
+      linkConfig.RequiredForOnline = "routable";
+    };
+  };
+
+  system.stateVersion = "25.11";
 }
