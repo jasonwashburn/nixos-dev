@@ -15,14 +15,14 @@
     };
 
     packages = with pkgs; [
-      ghostty.terminfo
-      ripgrep
-      fd
-      git
-      lazygit
-      k9s
-      gcc
       curl
+      fd
+      gcc
+      ghostty.terminfo
+      git
+      k9s
+      lazygit
+      ripgrep
       tree-sitter
       unstable.neovim
     ];
@@ -33,6 +33,13 @@
     lsd = {
       enable = true;
       enableZshIntegration = true;
+    };
+
+    opencode = {
+      enable = true;
+      settings = {
+        theme = "dracula";
+      };
     };
 
     zsh = {
