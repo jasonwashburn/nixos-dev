@@ -19,4 +19,7 @@
     };
   };
 
+  programs.starship = {
+    enable = true;
+  };
 }
