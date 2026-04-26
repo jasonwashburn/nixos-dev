@@ -1,4 +1,10 @@
-{ config, pkgs, modulesPath, ... }: {
+{
+  config,
+  pkgs,
+  modulesPath,
+  ...
+}:
+{
 
   imports = [
     "${modulesPath}/virtualisation/lxc-container.nix"
@@ -8,7 +14,6 @@
 
   environment.systemPackages = with pkgs; [
     git
-    neovim
     curl
     wget
   ];
@@ -23,8 +28,10 @@
     home = "/home/wburn";
     homeMode = "700";
     shell = pkgs.zsh;
-    useDefaultShell = true;
-    extraGroups = [ "wheel" "orbstack" ];
+    extraGroups = [
+      "wheel"
+      "orbstack"
+    ];
   };
 
   security.sudo.wheelNeedsPassword = false;

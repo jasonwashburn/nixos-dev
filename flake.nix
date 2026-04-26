@@ -3,24 +3,37 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-25.05";
-      inputs.nixpkgs.follows = "nixpkgs";  # use our nixpkgs, not home-manager's own
+      inputs.nixpkgs.follows = "nixpkgs"; # use our nixpkgs, not home-manager's own
     };
   };
 
-  outputs = { self, nixpkgs, home-manager }: {
-    nixosConfigurations.dev = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.users.wburn = import ./home.nix;
-          home-manager.useGlobalPkgs = true;    # use system nixpkgs
-          home-manager.useUserPackages = true;  # install user packages to profile
-        }
-      ];
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+    }:
+    {
+      nixosConfigurations.dev = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        modules = [
+          ./configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            nixpkgs.overlays = [
+              (final: prev: {
+                unstable = nixpkgs-unstable.legacyPackages.${prev.system};
+              })
+            ];
+            home-manager.users.wburn = import ./home.nix;
+            home-manager.useGlobalPkgs = true; # use system nixpkgs
+            home-manager.useUserPackages = true; # install user packages to profile
+          }
+        ];
+      };
     };
-  };
 }
