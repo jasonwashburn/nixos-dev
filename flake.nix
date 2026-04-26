@@ -29,9 +29,11 @@
                 unstable = nixpkgs-unstable.legacyPackages.${prev.system};
               })
             ];
-            home-manager.users.wburn = import ./home.nix;
-            home-manager.useGlobalPkgs = true; # use system nixpkgs
-            home-manager.useUserPackages = true; # install user packages to profile
+            home-manager = {
+              users.wburn = import ./home.nix;
+              useGlobalPkgs = true; # use system nixpkgs
+              useUserPackages = true; # install user packages to profile
+            };
           }
         ];
       };

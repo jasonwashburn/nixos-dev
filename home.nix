@@ -6,51 +6,72 @@
 }:
 {
 
-  home.username = "wburn";
-  home.homeDirectory = "/home/wburn";
-  home.stateVersion = "25.05";
-  home.sessionVariables = {
-    EDITOR = "nvim";
+  home = {
+    username = "wburn";
+    homeDirectory = "/home/wburn";
+    stateVersion = "25.05";
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
+
+    packages = with pkgs; [
+      ghostty.terminfo
+      ripgrep
+      fd
+      git
+      lazygit
+      k9s
+      gcc
+      curl
+      tree-sitter
+      unstable.neovim
+    ];
+
   };
 
-  home.packages = with pkgs; [
-    ghostty.terminfo
-    ripgrep
-    fd
-    git
-    lazygit
-    gcc
-    curl
-    tree-sitter
-    unstable.neovim
-  ];
-
-  programs.zsh = {
-    enable = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-    oh-my-zsh = {
-      # "ohMyZsh" without Home Manager
+  programs = {
+    lsd = {
       enable = true;
-      plugins = [
-        "git"
-        "docker"
-        "terraform"
-      ];
+      enableZshIntegration = true;
     };
-  };
 
-  programs.bat = {
-    enable = true;
-    config = {
-      theme = "Dracula";
+    zsh = {
+      enable = true;
+      autosuggestion.enable = true;
+      syntaxHighlighting.enable = true;
+      oh-my-zsh = {
+        # "ohMyZsh" without Home Manager
+        enable = true;
+        plugins = [
+          "git"
+          "docker"
+          "terraform"
+        ];
+      };
+      shellAliases = {
+        cat = "bat";
+        k = "kubectl";
+        lg = "lazygit";
+        ll = lib.mkForce "lsd -lag";
+        ls = lib.mkForce "lsd";
+        rcat = "bat -p --pager=Never";
+        tree = "lsd --tree";
+        vi = "nvim";
+      };
     };
-  };
 
-  programs.starship = {
-    enable = true;
-  };
+    bat = {
+      enable = true;
+      config = {
+        theme = "Dracula";
+      };
+    };
 
+    starship = {
+      enable = true;
+    };
+
+  };
   home.activation.installLazyVim = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -f "$HOME/.config/nvim/init.lua" ]; then
       $DRY_RUN_CMD ${pkgs.git}/bin/git clone \
