@@ -2,7 +2,15 @@
 
   home.username = "wburn";
   home.homeDirectory = "/home/wburn";
-  home.stateVersion = "24.11";
+  home.stateVersion = "25.05";
+
+  home.packages = with pkgs; [
+    ghostty.terminfo
+  ];
+
+  programs.zsh = {
+    enable = true;
+  };
 
   programs.bat = {
     enable = true;

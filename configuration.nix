@@ -13,6 +13,8 @@
     wget
   ];
 
+  programs.zsh.enable = true;
+
   users.users.wburn = {
     uid = 501;
     isSystemUser = true;
@@ -20,6 +22,7 @@
     createHome = true;
     home = "/home/wburn";
     homeMode = "700";
+    shell = pkgs.zsh;
     useDefaultShell = true;
     extraGroups = [ "wheel" "orbstack" ];
   };
