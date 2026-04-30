@@ -9,7 +9,7 @@
   home = {
     username = "wburn";
     homeDirectory = "/home/wburn";
-    stateVersion = "25.05";
+    stateVersion = "25.11";
     sessionVariables = {
       EDITOR = "nvim";
     };
@@ -30,6 +30,11 @@
   };
 
   programs = {
+    fzf = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     lsd = {
       enable = true;
       enableZshIntegration = true;
@@ -40,6 +45,11 @@
       settings = {
         theme = "dracula";
       };
+    };
+
+    zoxide = {
+      enable = true;
+      enableZshIntegration = true;
     };
 
     zsh = {
