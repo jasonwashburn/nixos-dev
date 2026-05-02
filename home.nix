@@ -47,6 +47,19 @@
       enable = true;
       enableZshIntegration = true;
     };
+    gh = {
+      enable = true;
+      gitCredentialHelper = {
+        enable = true;
+      };
+    };
+
+    go = {
+      enable = true;
+      telemetry = {
+        mode = "off";
+      };
+    };
 
     lsd = {
       enable = true;
