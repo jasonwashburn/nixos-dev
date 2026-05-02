@@ -25,6 +25,19 @@
       ripgrep
       tree-sitter
       unstable.neovim
+      (pkgs.stdenv.mkDerivation {
+        pname = "worktrunk";
+        version = "0.46.1";
+        src = pkgs.fetchurl {
+          url = "https://github.com/max-sixty/worktrunk/releases/download/v0.46.1/worktrunk-aarch64-unknown-linux-musl.tar.xz";
+          hash = "sha256-GzboahU4kXaSbQ5m8PNclrgOz9CZuHHrvoGGTR2pjSM=";
+        };
+        sourceRoot = ".";
+        installPhase = ''
+          mkdir -p $out/bin
+          cp worktrunk-aarch64-unknown-linux-musl/wt $out/bin/wt
+        '';
+      })
     ];
 
   };
@@ -75,6 +88,10 @@
         tree = "lsd --tree";
         vi = "nvim";
       };
+      initContent = ''
+        bindkey -v '^?' backward-delete-char
+        eval "$(wt config shell init)"
+      '';
     };
 
     bat = {
