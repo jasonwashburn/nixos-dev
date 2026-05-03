@@ -13,6 +13,14 @@
     sessionVariables = {
       EDITOR = "nvim";
     };
+    sessionPath = [
+      "$HOME/.local/bin"
+    ];
+
+    # Needed until npm/npmrc support is added in home-manager
+    file.".npmrc".text = ''
+      min-release-age=7
+    '';
 
     packages = with pkgs; [
       curl
@@ -25,6 +33,7 @@
       ripgrep
       tree-sitter
       unstable.neovim
+      unstable.nodejs
       (pkgs.stdenv.mkDerivation {
         pname = "worktrunk";
         version = "0.46.1";
@@ -70,6 +79,13 @@
       enable = true;
       settings = {
         theme = "dracula";
+      };
+    };
+
+    uv = {
+      enable = true;
+      settings = {
+        exclude-newer = "7 days";
       };
     };
 

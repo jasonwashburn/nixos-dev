@@ -20,6 +20,8 @@
 
   programs.zsh.enable = true;
 
+  programs.nix-ld.enable = true;
+
   users.users.wburn = {
     uid = 501;
     isSystemUser = true;
